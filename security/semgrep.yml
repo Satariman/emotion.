@@ -1,0 +1,42 @@
+rules:
+  - id: weak-digest
+    languages: [csharp]
+    severity: ERROR
+    message: Weak digest in the API. Review password and session handling.
+    pattern-either:
+      - pattern: MD5.HashData(...)
+      - pattern: SHA1.HashData(...)
+      - pattern: MD5.Create(...)
+      - pattern: SHA1.Create(...)
+  - id: predictable-random
+    languages: [csharp]
+    severity: WARNING
+    message: Review use of a predictable random generator.
+    pattern-either:
+      - pattern: new Random(...)
+      - pattern: Random.Shared
+  - id: exception-exposure
+    languages: [csharp]
+    severity: ERROR
+    message: An exception message is being returned directly to an HTTP client.
+    pattern-either:
+      - pattern: Results.BadRequest($EX.Message)
+      - pattern: Results.Problem($EX.Message)
+      - pattern: $RESPONSE.WriteAsync($EX.ToString())
+  - id: process-launch
+    languages: [csharp]
+    severity: ERROR
+    message: This local API has no workflow requiring child process execution.
+    pattern: Process.Start(...)
+  - id: secret-in-log
+    languages: [csharp]
+    severity: ERROR
+    message: Credential passed as a log argument.
+    patterns:
+      - pattern: $LOG.$METHOD(..., $SECRET, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^Log(Information|Warning|Error|Debug)$
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: ^(token|password|input.Password)$

@@ -14,8 +14,6 @@ def docker(*args, **kwargs):
 
 class Stand:
     def __init__(self, container, passwords):
-        port = docker("port", container, "8080/tcp").split(":")[-1]
-        self.base = "http://127.0.0.1:" + port
         self.container = container
         self.passwords = passwords
 
@@ -44,6 +42,8 @@ class Stand:
             "login": name, "password": self.passwords[name]})["token"]
 
     def ready(self):
+        port = docker("port", self.container, "8080/tcp").split(":")[-1]
+        self.base = "http://127.0.0.1:" + port
         for _ in range(90):
             try:
                 self.expect(200, "GET", "/health")
