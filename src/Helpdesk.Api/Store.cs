@@ -7,31 +7,36 @@ public sealed class Store
 {
     private readonly SemaphoreSlim gate = new(1, 1);
     private readonly string path;
+    private readonly IConfiguration settings;
     private State state = new();
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
     public Store(IConfiguration config, IWebHostEnvironment environment)
     {
+        settings = config;
         path = Path.GetFullPath(config["HELPDESK_DATA_PATH"] ?? Path.Combine(environment.ContentRootPath, "data", "store.json"));
     }
-    public async Task InitializeAsync(bool development)
+    public async Task InitializeAsync()
     {
         if (File.Exists(path))
         {
             state = JsonSerializer.Deserialize<State>(await File.ReadAllTextAsync(path), Json)
                 ?? throw new InvalidDataException("Invalid data store");
-            return;
+            if (state.CredentialVersion == 1) return;
+            if (state.CredentialVersion != 0) throw new InvalidDataException("Unsupported credential version");
         }
-        if (!development) throw new InvalidOperationException("Demo bootstrap requires Development environment.");
-        foreach (var (login, role, password) in new[]
+        // Rotate the three public EK1 credentials on upgrade, retaining users' IDs and tickets.
+        foreach (var (login, role) in new[] { ("alice", "user"), ("bob", "user"), ("operator", "operator") })
         {
-            ("alice", "user", "Alice-demo-2026!"),
-            ("bob", "user", "Bob-demo-2026!"),
-            ("operator", "operator", "Operator-demo-2026!")
-        })
-        {
-            var user = new User(Guid.NewGuid(), login, role, "");
-            state.Users.Add(user with { PasswordHash = Sessions.Hasher.HashPassword(user, password) });
+            var key = $"CAMPUS_{login.ToUpperInvariant()}_PASSWORD";
+            var password = settings[key];
+            if (!Rules.Text(password, 16, 256)) throw new InvalidOperationException($"Set {key} for bootstrap.");
+            var index = state.Users.FindIndex(u => u.Login == login);
+            var user = index < 0 ? new User(Guid.NewGuid(), login, role, "") : state.Users[index];
+            var updated = user with { PasswordHash = Sessions.Hasher.HashPassword(user, password!) };
+            if (index < 0) state.Users.Add(updated);
+            else state.Users[index] = updated;
         }
+        state.CredentialVersion = 1;
         await SaveAsync(state);
     }
     public async Task<T> ReadAsync<T>(Func<State, T> read)

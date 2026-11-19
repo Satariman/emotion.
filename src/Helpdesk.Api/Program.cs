@@ -6,7 +6,11 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 16 * 1024);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+    options.Limits.MaxRequestBodySize = 16 * 1024;
+});
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
 builder.Services.AddEndpointsApiExplorer();
@@ -48,7 +52,7 @@ builder.Services.AddRateLimiter(options =>
         }));
 });
 var app = builder.Build();
-await app.Services.GetRequiredService<Store>().InitializeAsync(app.Environment.IsDevelopment());
+await app.Services.GetRequiredService<Store>().InitializeAsync();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -56,6 +60,8 @@ if (app.Environment.IsDevelopment())
 }
 app.Use(async (context, next) =>
 {
+    context.Response.Headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
     context.Response.Headers.CacheControl = "no-store";
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     try { await next(context); }

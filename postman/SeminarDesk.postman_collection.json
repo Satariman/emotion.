@@ -76,7 +76,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"login\": \"alice\",\n  \"password\": \"Alice-demo-2026!\"\n}",
+              "raw": "{\n  \"login\": \"alice\",\n  \"password\": \"{{alicePassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -115,7 +115,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"login\": \"bob\",\n  \"password\": \"Bob-demo-2026!\"\n}",
+              "raw": "{\n  \"login\": \"bob\",\n  \"password\": \"{{bobPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -154,7 +154,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"login\": \"operator\",\n  \"password\": \"Operator-demo-2026!\"\n}",
+              "raw": "{\n  \"login\": \"operator\",\n  \"password\": \"{{operatorPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
