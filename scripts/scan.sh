@@ -4,7 +4,7 @@ set -euo pipefail
 out="${1:-artifacts}"
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
-scratch=$(mktemp -d)
+scratch=$(mktemp -d "$out/.scan.XXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 mkdir "$scratch/source"
 git archive HEAD -- . ':!evidence' | tar -xf - -C "$scratch/source"
