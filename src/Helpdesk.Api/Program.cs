@@ -14,9 +14,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "SeminarDesk API",
+        Title = "CampusDesk API",
         Version = "v1",
-        Description = "Локальный API для учебных обращений на семинарах."
+        Description = "Ресурсы кампуса, бронирования и технические обращения."
     });
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -189,6 +189,7 @@ api.MapGet("/audit", (HttpContext http, Store db) => db.ReadAsync(state =>
     if (Rules.Actor(state, http).Role != "operator") throw new ApiError(403, "operator_role_required");
     return state.Audit.ToArray();
 }));
+api.MapBookings();
 app.Run();
 
 record LoginRequest(string? Login, string? Password);

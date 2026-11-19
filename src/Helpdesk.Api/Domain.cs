@@ -25,6 +25,8 @@ public record Comment(Guid Id, Guid AuthorId, string Text, DateTimeOffset Create
 public record AuditEvent(Guid Id, Guid ActorId, Guid TicketId, string Action, int TicketVersion, DateTimeOffset At);
 public sealed class State
 {
+    public List<Booking> Bookings { get; set; } = [];
+    public List<BookingEvent> BookingAudit { get; set; } = [];
     public List<User> Users { get; set; } = [];
     public List<Ticket> Tickets { get; set; } = [];
     public List<AuditEvent> Audit { get; set; } = [];
