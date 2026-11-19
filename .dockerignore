@@ -1,7 +1,5 @@
 **
 !global.json
-!src/
-!src/Helpdesk.Api/
 !src/Helpdesk.Api/*.cs
 !src/Helpdesk.Api/*.csproj
 !src/Helpdesk.Api/packages.lock.json

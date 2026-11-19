@@ -3,7 +3,7 @@ WORKDIR /src
 COPY global.json .
 COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
 RUN dotnet restore src/Helpdesk.Api --locked-mode
-COPY src/Helpdesk.Api/ src/Helpdesk.Api/
+COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
 RUN dotnet publish src/Helpdesk.Api --no-restore -c Release -o /out && mkdir /store
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832
