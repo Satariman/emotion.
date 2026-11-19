@@ -1,0 +1,19 @@
+services:
+  api:
+    image: campusdesk:ek3
+    build: .
+    ports:
+      - "127.0.0.1:5080:8080"
+    env_file: .env
+    environment:
+      HELPDESK_DATA_PATH: /data/store.json
+      ASPNETCORE_ENVIRONMENT: Production
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - store:/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  store:
