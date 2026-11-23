@@ -13,12 +13,12 @@ leaks=ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60
 trivy=aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
 docker run --rm --network none -v "$scratch/source:/src:ro" "$semgrep" semgrep scan \
   --metrics=off --disable-version-check --config /src/security/semgrep.yml --json /src/src > "$out/sast.json"
-docker run --rm --network none -v "$scratch/source:/src:ro" "$leaks" dir /src --config /src/security/gitleaks.toml \
-  --redact=100 --exit-code 0 --report-format json --report-path /dev/stdout > "$out/secrets.json"
+docker run --rm --network none -v "$scratch/source:/src:ro" -v "$out:/reports" "$leaks" dir /src --config /src/security/gitleaks.toml \
+  --redact=100 --exit-code 0 --report-format json --report-path /reports/secrets.json
 # Git history is intentionally a separate scope from candidate contents.
 docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
-  -v "$PWD:/repo:ro" "$leaks" git /repo --log-opts=HEAD --config /repo/security/gitleaks.toml \
-  --redact=100 --exit-code 0 --report-format json --report-path /dev/stdout > "$out/secrets-history.json"
+  -v "$PWD:/repo:ro" -v "$out:/reports" "$leaks" git /repo --log-opts=HEAD --config /repo/security/gitleaks.toml \
+  --redact=100 --exit-code 0 --report-format json --report-path /reports/secrets-history.json
 docker build --target build -t campusdesk:ek3-sdk .
 docker run --rm campusdesk:ek3-sdk dotnet list src/Helpdesk.Api package --vulnerable --include-transitive \
   --format json > "$out/sca.json"

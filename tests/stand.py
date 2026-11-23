@@ -64,8 +64,6 @@ def stand(*, passwords=None, volume_from=None, network=None, seed=None):
         key = "CAMPUS_" + name.upper() + "_PASSWORD"
         env[key] = value
         args += ["-e", key]
-    if network:
-        args += ["--network", network, "--network-alias", "api"]
     if volume_from:
         args += ["--volumes-from", volume_from + ":ro"]
     else:
@@ -77,6 +75,8 @@ def stand(*, passwords=None, volume_from=None, network=None, seed=None):
         docker("start", container)
         service = Stand(container, passwords)
         service.ready()
+        if network:
+            docker("network", "connect", "--alias", "api", network, container)
         yield service
     finally:
         docker("rm", "-fv", container)
