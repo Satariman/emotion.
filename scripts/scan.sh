@@ -19,6 +19,18 @@ docker run --rm --network none -v "$scratch/source:/src:ro" -v "$out:/reports" "
 docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
   -v "$PWD:/repo:ro" -v "$out:/reports" "$leaks" git /repo --log-opts=HEAD --config /repo/security/gitleaks.toml \
   --redact=100 --exit-code 0 --report-format json --report-path /reports/secrets-history.json
+# Keep commit IDs and detector fingerprints, omit contributor personal metadata.
+python3 - "$out/secrets-history.json" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+rows = json.loads(p.read_bytes())
+for row in rows:
+    for key in ("Author", "Email", "Message"):
+        row.pop(key, None)
+p.write_text(json.dumps(rows, indent=2) + "\n")
+PYTHON
 docker build --target build -t campusdesk:ek3-sdk .
 docker run --rm campusdesk:ek3-sdk dotnet list src/Helpdesk.Api package --vulnerable --include-transitive \
   --format json > "$out/sca.json"

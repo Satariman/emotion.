@@ -26,7 +26,7 @@ def scan(role, token, routes, network, out):
     if token:
         env["ZAP_AUTH_HEADER_VALUE"] = "Bearer " + token
         auth = ["-e", "ZAP_AUTH_HEADER_VALUE", "-e", "ZAP_AUTH_HEADER_SITE=api"]
-    cid = docker("create", "--network", network, *auth, ZAP, "zap.sh", "-cmd",
+    cid = docker("create", "--network", network, *auth, ZAP, "zap.sh", "-cmd", "-silent",
                  "-autorun", "/tmp/plan.yaml", env=env)
     try:
         with tempfile.TemporaryDirectory() as tmp:

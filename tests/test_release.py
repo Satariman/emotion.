@@ -1,4 +1,8 @@
+import base64
 import concurrent.futures
+import hashlib
+import secrets
+import struct
 import json
 import tempfile
 import threading
@@ -42,7 +46,11 @@ class CampusRelease(unittest.TestCase):
         e(403, "GET", "/bookings/audit", self.bob)
         e(409, "POST", "/maintenance", self.operator, slot)
         for invalid in [dict(ownerId=booking["ownerId"]), dict(resourceIds=["p01", "p01"]),
-                        dict(resourceIds=["missing"]), dict(end=slot["start"]), dict(resourceIds=[])]:
+                        dict(resourceIds=["missing"]), dict(end=slot["start"]), dict(resourceIds=[]),
+                        dict(start=(self.start - timedelta(days=3)).isoformat()),
+                        dict(end=(self.start + timedelta(hours=13)).isoformat()),
+                        dict(start=(self.start + timedelta(days=90)).isoformat(),
+                             end=(self.start + timedelta(days=90, hours=1)).isoformat())]:
             e(400, "POST", "/bookings", self.bob, dict(slot, **invalid))
         self.assertEqual(e(200, "GET", "/bookings/audit", self.operator), audit)
         self.assertTrue(e(200, "POST", path + "/cancel", self.alice)["cancelled"])
@@ -164,11 +172,16 @@ class CampusRelease(unittest.TestCase):
             uid = "00000000-0000-4000-8000-000000000001"
             tid = "00000000-0000-4000-8000-000000000002"
             path = Path(tmp) / "store.json"
+            previous = secrets.token_hex(18)
+            salt = secrets.token_bytes(16)
+            digest = hashlib.pbkdf2_hmac("sha512", previous.encode(), salt, 210000, 32)
+            old_hash = base64.b64encode(b"\x01" + struct.pack(">III", 2, 210000, len(salt)) + salt + digest).decode()
             path.write_text(json.dumps({"users": [{"id": uid, "login": "alice", "role": "user",
-                "passwordHash": "obsolete", "active": True}], "tickets": [{"id": tid, "ownerId": uid,
+                "passwordHash": old_hash, "active": True}], "tickets": [{"id": tid, "ownerId": uid,
                 "title": "Legacy", "description": "Saved", "status": "New", "version": 1,
                 "createdAt": self.start.isoformat(), "comments": []}], "audit": []}))
             with stand(seed=path) as api:
+                api.expect(401, "POST", "/auth/login", body={"login": "alice", "password": previous})
                 alice = api.login("alice")
                 self.assertEqual(api.expect(200, "GET", "/tickets/" + tid, alice)["ownerId"], uid)
                 self.assertEqual(api.expect(200, "GET", "/bookings", alice), [])
