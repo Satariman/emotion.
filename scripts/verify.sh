@@ -6,12 +6,14 @@ if [[ -n $(git status --porcelain --untracked-files=normal) ]]; then
   exit 1
 fi
 mkdir -p artifacts
-git rev-parse HEAD > artifacts/source-commit.txt
-git rev-parse HEAD:src > artifacts/source-tree.txt
-docker version --format '{{.Server.Version}}' > artifacts/docker-version.txt
-docker build --progress plain -t campusdesk:ek3 . 2>&1 | tee artifacts/build.log
-python3 tests/test_release.py 2>&1 | tee artifacts/tests.log
-scripts/test-session.sh 2>&1 | tee artifacts/session.log
-scripts/scan.sh artifacts 2>&1 | tee artifacts/scans.log
-python3 tests/dast.py artifacts
-python3 scripts/check-reports.py artifacts | tee artifacts/checks.log
+out=$(mktemp -d artifacts/run.XXXXXX)
+echo "Release evidence: $out"
+git rev-parse HEAD > "$out"/source-commit.txt
+git rev-parse HEAD:src > "$out"/source-tree.txt
+docker version --format '{{.Server.Version}}' > "$out"/docker-version.txt
+docker build --progress plain -t campusdesk:ek3 . 2>&1 | tee "$out"/build.log
+python3 tests/test_release.py 2>&1 | tee "$out"/tests.log
+scripts/test-session.sh 2>&1 | tee "$out"/session.log
+scripts/scan.sh "$out" 2>&1 | tee "$out"/scans.log
+python3 tests/dast.py "$out"
+python3 scripts/check-reports.py "$out" | tee "$out"/checks.log

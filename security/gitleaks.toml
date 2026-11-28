@@ -4,4 +4,4 @@ useDefault = true
 [[rules]]
 id = "legacy-demo-credential"
 description = "Published EK1 bootstrap password"
-regex = "(?i)(alice|bob|operator)-demo-[0-9]{4}!"
+regex = "(?i)(?:alice|bob|operator)-demo-[0-9]{4}!"
