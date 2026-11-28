@@ -98,12 +98,36 @@ class CampusRelease(unittest.TestCase):
         events = [row for row in e(200, "GET", "/audit", self.operator) if row["ticketId"] == t["id"]]
         self.assertEqual([row["ticketVersion"] for row in events], list(range(1, 6)))
 
+    def test_concurrent_ticket_updates(self):
+        e = self.api.expect
+        fields = {"title": "Lamp", "description": "Check bulb"}
+        ticket = e(201, "POST", "/tickets", self.alice, fields)
+        path = "/tickets/" + ticket["id"]
+        barrier = threading.Barrier(2)
+
+        def change(endpoint, actor, data):
+            barrier.wait(timeout=10)
+            return self.api.call("PATCH", endpoint, actor, dict(data, expectedVersion=1))[0]
+
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            edit = pool.submit(change, path, self.alice, dict(fields, title="Updated"))
+            advance = pool.submit(change, path + "/status", self.operator, {"status": "InProgress"})
+            self.assertEqual(sorted([edit.result(), advance.result()]), [200, 409])
+        current = e(200, "GET", path, self.alice)
+        self.assertIn((current["title"], current["status"]), [("Updated", "New"), ("Lamp", "InProgress")])
+        self.assertEqual(current["version"], 2)
+        events = [row for row in e(200, "GET", "/audit", self.operator) if row["ticketId"] == ticket["id"]]
+        self.assertEqual([row["ticketVersion"] for row in events], [1, 2])
+
     def test_session_and_storage_failure(self):
         # This test owns its volume. The writable service stops before the read-only one opens it.
         with stand() as api, tempfile.TemporaryDirectory() as tmp:
             token = api.login("alice")
             self.assertEqual(set(api.expect(200, "GET", "/me", token)), {"id", "login", "role"})
             booking = api.expect(201, "POST", "/bookings", token, self.slot("w01"))
+            ticket = api.expect(201, "POST", "/tickets", token, {"title": "Screen", "description": "Offline"})
+            ticket_path = "/tickets/" + ticket["id"]
+            api.expect(200, "POST", ticket_path + "/comments", token, {"text": "Reported", "expectedVersion": 1})
             api.expect(204, "POST", "/auth/logout", token)
             api.expect(401, "GET", "/me", token)
             token = api.login("alice")
@@ -112,6 +136,11 @@ class CampusRelease(unittest.TestCase):
             api.expect(401, "GET", "/me", token)
             op = api.login("operator")
             audit = api.expect(200, "GET", "/bookings/audit", op)
+            self.assertEqual(api.expect(200, "GET", ticket_path, op)["version"], 2)
+            comments = api.expect(200, "GET", ticket_path + "/comments", op)
+            self.assertEqual([c["text"] for c in comments], ["Reported"])
+            ticket_audit = api.expect(200, "GET", "/audit", op)
+            self.assertEqual([a["ticketVersion"] for a in ticket_audit], [1, 2])
             self.assertEqual([booking], api.expect(200, "GET", "/bookings", op))
             path = Path(tmp) / "state.json"
             docker("cp", api.container + ":/data/store.json", str(path))
@@ -122,6 +151,9 @@ class CampusRelease(unittest.TestCase):
                 owner, operator = ro.login("alice"), ro.login("operator")
                 self.assertEqual(ro.expect(500, "POST", "/bookings/" + booking["id"] + "/cancel", owner),
                                  {"error": "internal_error"})
+                ro.expect(500, "POST", ticket_path + "/comments", owner, {"text": "Lost", "expectedVersion": 2})
+                self.assertEqual(ro.expect(200, "GET", ticket_path + "/comments", owner), comments)
+                self.assertEqual(ro.expect(200, "GET", "/audit", operator), ticket_audit)
                 self.assertEqual(ro.expect(200, "GET", "/bookings", owner), [booking])
                 self.assertEqual(ro.expect(200, "GET", "/bookings/audit", operator), audit)
                 docker("cp", ro.container + ":/data/store.json", str(path))
