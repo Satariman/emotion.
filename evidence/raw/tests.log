@@ -1,0 +1,13 @@
+test_booking_visibility_maintenance_and_intervals (__main__.CampusRelease.test_booking_visibility_maintenance_and_intervals) ... ok
+test_concurrent_ticket_updates (__main__.CampusRelease.test_concurrent_ticket_updates) ... ok
+test_legacy_store (__main__.CampusRelease.test_legacy_store) ... ok
+test_login_limit_and_uniform_errors (__main__.CampusRelease.test_login_limit_and_uniform_errors) ... ok
+test_parallel_overlapping_bundles (__main__.CampusRelease.test_parallel_overlapping_bundles) ... Bundle race: 8 requests, 1 created, 7 conflicts, 1 audit event, losing secondary resource free.
+ok
+test_session_and_storage_failure (__main__.CampusRelease.test_session_and_storage_failure) ... ok
+test_ticket_lifecycle_and_access (__main__.CampusRelease.test_ticket_lifecycle_and_access) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.023s
+
+OK

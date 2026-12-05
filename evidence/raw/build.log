@@ -1,0 +1,64 @@
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 813B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 180B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832 done
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 489B done
+#7 DONE 0.0s
+
+#8 [build 2/7] WORKDIR /src
+#8 CACHED
+
+#9 [build 6/7] COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
+#9 CACHED
+
+#10 [stage-1 3/4] COPY --from=build --chown=app:app /store /data
+#10 CACHED
+
+#11 [stage-1 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [build 3/7] COPY global.json .
+#12 CACHED
+
+#13 [build 7/7] RUN dotnet publish src/Helpdesk.Api --no-restore -c Release -o /out && mkdir /store
+#13 CACHED
+
+#14 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
+#14 CACHED
+
+#15 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
+#15 CACHED
+
+#16 [stage-1 4/4] COPY --from=build /out .
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:62f2d1968ed296ebedc186deab66c16c981c75a828bd4812732f212bc2cd73a3 done
+#17 exporting config sha256:f717ac12a33625c217b6e184e5936f842d80f1fca934624d9b5c8ef5cfc660e0 done
+#17 exporting attestation manifest sha256:14babba676d7aa06852dfbbdad0169fc7c5ed00a01948f6e3fb6cd1012512fb5 done
+#17 exporting manifest list sha256:ea6b0df6f89fda036853b584f24ee0c1466f2f8bf59154cbb53ada2cf2b4556c done
+#17 naming to docker.io/library/campusdesk:ek3 done
+#17 unpacking to docker.io/library/campusdesk:ek3 done
+#17 DONE 0.0s

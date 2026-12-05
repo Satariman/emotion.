@@ -1,0 +1,844 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:453acbe7-7cfa-4a26-8fc4-6c464f91c96c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T21:57:13+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.74.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "902056b1-3236-44bc-88b5-196252439c52",
+      "type": "container",
+      "name": "/image.tar",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:19cfe8c880d6e78fd5e4cd1b737834e3e9e2a1ed1a6a4890c40c854eeed0931d"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:31e1c3ba7226e1ff845eecec1e2ccd4b97d302ea12c9215b0d6078291b9ba975"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:8eb61fc24dc1b1a3e761e4a2ed48f3f1394830ea66268fee53696ca0d4477817"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:aacd29bc6520751cdc8965effd7c46e6ddd078c2e0e36c195e699509ef923a8e"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:af8d6515302b10379610c01fd59feb1ddfe2e21fc836115a49bc61145972e597"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:e126e1c6505136dae3385a9c66583e002bd17be8f9349a14aee80a34023ba8f2"
+        },
+        {
+          "name": "aquasecurity:trivy:ImageID",
+          "value": "sha256:f717ac12a33625c217b6e184e5936f842d80f1fca934624d9b5c8ef5cfc660e0"
+        },
+        {
+          "name": "aquasecurity:trivy:Reference",
+          "value": "campusdesk:ek3"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoTag",
+          "value": "campusdesk:ek3"
+        },
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        },
+        {
+          "name": "aquasecurity:trivy:Size",
+          "value": "134662656"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "473857ac-36c6-4128-8b10-f97f7013a2fd",
+      "type": "application",
+      "name": "app/Helpdesk.Api.deps.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "983527cf-75fe-406a-a8da-23e53758f7cd",
+      "type": "application",
+      "name": "usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.15/Microsoft.AspNetCore.App.deps.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "99c8e376-c10b-4a4a-a772-7e42b25db559",
+      "type": "operating-system",
+      "name": "ubuntu",
+      "version": "24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "os-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "ubuntu"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e8f8354c-d074-4b76-af69-183556b2fb02",
+      "type": "application",
+      "name": "usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/Microsoft.NETCore.App.deps.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "base-files",
+      "version": "13ubuntu10.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "base-files@13ubuntu10.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "base-files"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "13ubuntu10.5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "ca-certificates",
+      "version": "20261130ubuntu0.24.04.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ca-certificates@20261130ubuntu0.24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "ca-certificates"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "20261130ubuntu0.24.04.1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "gcc-14-base",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.2-only"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "LGPL-2.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gcc-14-base@14.2.0-4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "libc6",
+      "version": "2.39-0ubuntu8.12",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GFDL-1.3-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libc6@2.39-0ubuntu8.12"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "glibc"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0ubuntu8.12"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "2.39"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "libgcc-s1",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "purl": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libgcc-s1@14.2.0-4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.17",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-1.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libssl3t64@3.0.13-0ubuntu3.17"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0ubuntu3.17"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.0.13"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/libstdc%2B%2B6@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "libstdc++6",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "purl": "pkg:deb/ubuntu/libstdc%2B%2B6@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "libstdc++6@14.2.0-4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "gcc-14"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "4ubuntu2~24.04.1"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "14.2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "type": "library",
+      "supplier": {
+        "name": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>"
+      },
+      "name": "openssl",
+      "version": "3.0.13-0ubuntu3.17",
+      "purl": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:dc2d77929dbef10198a1faef0c9a80ef35f5778f1d156db24e60358a99b22e33"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:49d0e74336e8615c51c73122dffe5e13239d5e2243a90f2d22cc1c026fbbb542"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "openssl@3.0.13-0ubuntu3.17"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "ubuntu"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcName",
+          "value": "openssl"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcRelease",
+          "value": "0ubuntu3.17"
+        },
+        {
+          "name": "aquasecurity:trivy:SrcVersion",
+          "value": "3.0.13"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Helpdesk.Api@1.0.0",
+      "type": "library",
+      "name": "Helpdesk.Api",
+      "version": "1.0.0",
+      "purl": "pkg:nuget/Helpdesk.Api@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:9f749d33c35cb83aabc4188da8b4030e5c40360199da81bdc5f7e0c641f6b024"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Helpdesk.Api/1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-arm64@10.0.15",
+      "type": "library",
+      "name": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+      "version": "10.0.15",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-arm64@10.0.15",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:aacd29bc6520751cdc8965effd7c46e6ddd078c2e0e36c195e699509ef923a8e"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:b1621f67f3b38e1643867c5817481d55b3c221bb5e39774057efe7bb07e0994e"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Microsoft.AspNetCore.App.Runtime.linux-arm64/10.0.15"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64@10.0.15",
+      "type": "library",
+      "name": "Microsoft.NETCore.App.Runtime.linux-arm64",
+      "version": "10.0.15",
+      "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64@10.0.15",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:31e1c3ba7226e1ff845eecec1e2ccd4b97d302ea12c9215b0d6078291b9ba975"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:3840bd7bae2ca2025683a36c38ca5dc71b5619b2ff826d90c9bf4d9704b230cd"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Microsoft.NETCore.App.Runtime.linux-arm64/10.0.15"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.OpenApi@1.6.14",
+      "type": "library",
+      "name": "Microsoft.OpenApi",
+      "version": "1.6.14",
+      "purl": "pkg:nuget/Microsoft.OpenApi@1.6.14",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:9f749d33c35cb83aabc4188da8b4030e5c40360199da81bdc5f7e0c641f6b024"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Microsoft.OpenApi/1.6.14"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Swashbuckle.AspNetCore.Swagger@6.9.0",
+      "type": "library",
+      "name": "Swashbuckle.AspNetCore.Swagger",
+      "version": "6.9.0",
+      "purl": "pkg:nuget/Swashbuckle.AspNetCore.Swagger@6.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:9f749d33c35cb83aabc4188da8b4030e5c40360199da81bdc5f7e0c641f6b024"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Swashbuckle.AspNetCore.Swagger/6.9.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
+      "type": "library",
+      "name": "Swashbuckle.AspNetCore.SwaggerGen",
+      "version": "6.9.0",
+      "purl": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:9f749d33c35cb83aabc4188da8b4030e5c40360199da81bdc5f7e0c641f6b024"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Swashbuckle.AspNetCore.SwaggerGen/6.9.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0",
+      "type": "library",
+      "name": "Swashbuckle.AspNetCore.SwaggerUI",
+      "version": "6.9.0",
+      "purl": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:80f827dabd3110061a7a31fc27b64b9e4e00bec3d6f5840baadc708028aa4957"
+        },
+        {
+          "name": "aquasecurity:trivy:LayerDigest",
+          "value": "sha256:9f749d33c35cb83aabc4188da8b4030e5c40360199da81bdc5f7e0c641f6b024"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "Swashbuckle.AspNetCore.SwaggerUI/6.9.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "dotnet-core"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "473857ac-36c6-4128-8b10-f97f7013a2fd",
+      "dependsOn": [
+        "pkg:nuget/Helpdesk.Api@1.0.0",
+        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
+        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0"
+      ]
+    },
+    {
+      "ref": "902056b1-3236-44bc-88b5-196252439c52",
+      "dependsOn": [
+        "473857ac-36c6-4128-8b10-f97f7013a2fd",
+        "983527cf-75fe-406a-a8da-23e53758f7cd",
+        "99c8e376-c10b-4a4a-a772-7e42b25db559",
+        "e8f8354c-d074-4b76-af69-183556b2fb02"
+      ]
+    },
+    {
+      "ref": "983527cf-75fe-406a-a8da-23e53758f7cd",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-arm64@10.0.15"
+      ]
+    },
+    {
+      "ref": "99c8e376-c10b-4a4a-a772-7e42b25db559",
+      "dependsOn": [
+        "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=arm64&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/libstdc%2B%2B6@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "e8f8354c-d074-4b76-af69-183556b2fb02",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64@10.0.15"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/base-files@13ubuntu10.5?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/ca-certificates@20261130ubuntu0.24.04.1?arch=all&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/libstdc%2B%2B6@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/gcc-14-base@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/libgcc-s1@14.2.0-4ubuntu2~24.04.1?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:deb/ubuntu/openssl@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04",
+      "dependsOn": [
+        "pkg:deb/ubuntu/libc6@2.39-0ubuntu8.12?arch=arm64&distro=ubuntu-24.04",
+        "pkg:deb/ubuntu/libssl3t64@3.0.13-0ubuntu3.17?arch=arm64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Helpdesk.Api@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-arm64@10.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64@10.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.OpenApi@1.6.14",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:nuget/Swashbuckle.AspNetCore.Swagger@6.9.0",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.OpenApi@1.6.14"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
+      "dependsOn": [
+        "pkg:nuget/Swashbuckle.AspNetCore.Swagger@6.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}
