@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "18ba2ac5-b3df-4c21-bf39-985ec363b278",
-    "name": "SeminarDesk — основные сценарии",
-    "description": "Импортируйте коллекцию в Postman и запустите её целиком в указанном порядке. Запросы сохраняют токены, ID заявки и её текущую версию автоматически.",
+    "name": "CampusDesk — обращения и бронирование ресурсов",
+    "description": "Запускайте коллекцию по порядку. Она входит под тремя учебными аккаунтами, проводит обращение до закрытия, бронирует и освобождает комплект и проверяет окно обслуживания. Интервал и ID ресурсов выбираются при запуске.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -33,6 +33,21 @@
     },
     {
       "key": "ticketVersion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "alicePassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bobPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "operatorPassword",
       "value": "",
       "type": "string"
     }
@@ -506,6 +521,528 @@
         }
       ],
       "response": []
+    },
+    {
+      "name": "08. Бронирование и отмена комплекта",
+      "item": [
+        {
+          "name": "Найти свободные аудиторию и оборудование",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/resources?start={{slotStart}}&end={{slotEnd}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const start = Date.now() + 24 * 60 * 60 * 1000;",
+                  "pm.collectionVariables.set(\"slotStart\", new Date(start).toISOString());",
+                  "pm.collectionVariables.set(\"slotEnd\", new Date(start + 60 * 60 * 1000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Найти свободные аудиторию и оборудование\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const resources = pm.response.json();",
+                  "  for (const [kind, variable] of [[\"room\", \"roomId\"], [\"equipment\", \"equipmentId\"]]) {",
+                  "    const resource = resources.find(item => item.kind === kind);",
+                  "    pm.expect(resource, \"Свободный ресурс \" + kind).to.be.an(\"object\");",
+                  "    pm.collectionVariables.set(variable, resource.id);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alice бронирует комплект",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceIds\": [\n    \"{{roomId}}\",\n    \"{{equipmentId}}\"\n  ],\n  \"start\": \"{{slotStart}}\",\n  \"end\": \"{{slotEnd}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Alice бронирует комплект\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const record = pm.response.json();",
+                  "  pm.expect(record.id).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(record).to.deep.include({ kind: \"reservation\", cancelled: false });",
+                  "  pm.expect(record.resourceIds).to.have.members([pm.collectionVariables.get(\"roomId\"), pm.collectionVariables.get(\"equipmentId\")]);",
+                  "  pm.expect(Date.parse(record.start)).to.equal(Date.parse(pm.collectionVariables.get(\"slotStart\")));",
+                  "  pm.expect(Date.parse(record.end)).to.equal(Date.parse(pm.collectionVariables.get(\"slotEnd\")));",
+                  "  pm.collectionVariables.set(\"reservationId\", record.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Оба ресурса исчезли из свободных",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bobToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/resources?start={{slotStart}}&end={{slotEnd}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Оба ресурса исчезли из свободных\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const ids = pm.response.json().map(resource => resource.id);",
+                  "  pm.expect(ids).not.to.include(pm.collectionVariables.get(\"roomId\"));",
+                  "  pm.expect(ids).not.to.include(pm.collectionVariables.get(\"equipmentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bob получает конфликт на занятое оборудование",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bobToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceIds\": [\n    \"{{equipmentId}}\"\n  ],\n  \"start\": \"{{slotStart}}\",\n  \"end\": \"{{slotEnd}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bob получает конфликт на занятое оборудование\", function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ error: \"resource_busy\" });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bob не может отменить чужую бронь",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bobToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{reservationId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bob не может отменить чужую бронь\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ error: \"booking_not_found\" });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alice отменяет свою бронь",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{reservationId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Alice отменяет свою бронь\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json()).to.deep.include({ id: pm.collectionVariables.get(\"reservationId\"), cancelled: true });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Повторная отмена отклонена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{reservationId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Повторная отмена отклонена\", function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ error: \"booking_not_cancellable\" });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После отмены весь комплект снова доступен",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bobToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/resources?start={{slotStart}}&end={{slotEnd}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"После отмены весь комплект снова доступен\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const ids = pm.response.json().map(resource => resource.id);",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"roomId\"));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"equipmentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09. Обслуживание ресурсов",
+      "item": [
+        {
+          "name": "Студент не может назначить обслуживание",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/maintenance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceIds\": [\n    \"{{equipmentId}}\"\n  ],\n  \"start\": \"{{slotStart}}\",\n  \"end\": \"{{slotEnd}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Студент не может назначить обслуживание\", function () {",
+                  "  pm.response.to.have.status(403);",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ error: \"role_required\" });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Оператор назначает окно обслуживания",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{operatorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/maintenance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceIds\": [\n    \"{{equipmentId}}\"\n  ],\n  \"start\": \"{{slotStart}}\",\n  \"end\": \"{{slotEnd}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Оператор назначает окно обслуживания\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const record = pm.response.json();",
+                  "  pm.expect(record.id).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(record).to.deep.include({ kind: \"maintenance\", cancelled: false });",
+                  "  pm.expect(record.resourceIds).to.have.members([pm.collectionVariables.get(\"equipmentId\")]);",
+                  "  pm.expect(Date.parse(record.start)).to.equal(Date.parse(pm.collectionVariables.get(\"slotStart\")));",
+                  "  pm.expect(Date.parse(record.end)).to.equal(Date.parse(pm.collectionVariables.get(\"slotEnd\")));",
+                  "  pm.collectionVariables.set(\"maintenanceId\", record.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "На обслуживании занято только оборудование",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/resources?start={{slotStart}}&end={{slotEnd}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"На обслуживании занято только оборудование\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const ids = pm.response.json().map(resource => resource.id);",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"roomId\"));",
+                  "  pm.expect(ids).not.to.include(pm.collectionVariables.get(\"equipmentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Комплект с обслуживаемым ресурсом отклонён",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bobToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceIds\": [\n    \"{{roomId}}\",\n    \"{{equipmentId}}\"\n  ],\n  \"start\": \"{{slotStart}}\",\n  \"end\": \"{{slotEnd}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Комплект с обслуживаемым ресурсом отклонён\", function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  pm.expect(pm.response.json()).to.deep.equal({ error: \"resource_busy\" });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Оператор отменяет обслуживание",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{operatorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{maintenanceId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Оператор отменяет обслуживание\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json()).to.deep.include({ id: pm.collectionVariables.get(\"maintenanceId\"), cancelled: true });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После обслуживания комплект доступен",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aliceToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/resources?start={{slotStart}}&end={{slotEnd}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"После обслуживания комплект доступен\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const ids = pm.response.json().map(resource => resource.id);",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"roomId\"));",
+                  "  pm.expect(ids).to.include(pm.collectionVariables.get(\"equipmentId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "В журнале только принятые операции прогона",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{operatorToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/audit"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"В журнале только принятые операции прогона\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const reservationId = pm.collectionVariables.get(\"reservationId\");",
+                  "  const maintenanceId = pm.collectionVariables.get(\"maintenanceId\");",
+                  "  const events = pm.response.json().filter(event => [reservationId, maintenanceId].includes(event.bookingId));",
+                  "  pm.expect(events.map(event => [event.bookingId, event.action])).to.deep.equal([",
+                  "    [reservationId, \"reservation\"], [reservationId, \"cancelled\"],",
+                  "    [maintenanceId, \"maintenance\"], [maintenanceId, \"cancelled\"]",
+                  "  ]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
