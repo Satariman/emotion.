@@ -1,28 +1,27 @@
-#0 building with "colima" instance using docker driver
+#0 building with "default" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 813B done
+#1 transferring dockerfile: 1.12kB done
 #1 DONE 0.0s
 
-#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
 #2 DONE 0.0s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 180B done
 #3 DONE 0.0s
 
-#4 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
-#4 resolve mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff done
+#4 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
 #4 DONE 0.0s
 
 #5 [internal] load build context
 #5 transferring context: 489B done
 #5 DONE 0.0s
 
-#6 [build 3/7] COPY global.json .
+#6 [build 2/7] WORKDIR /src
 #6 CACHED
 
-#7 [build 2/7] WORKDIR /src
+#7 [build 3/7] COPY global.json .
 #7 CACHED
 
 #8 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
@@ -38,12 +37,8 @@
 #11 CACHED
 
 #12 exporting to image
-#12 exporting layers done
-#12 exporting manifest sha256:fbc70dab53f5d12dea585be2073e89c3adec8004e15809a4c2a167efc4a03a6b done
-#12 exporting config sha256:caf20f180640a3a409f12e460fcfaccaf10430a412f3b29014bc9a9c97da56e7 done
-#12 exporting attestation manifest sha256:7bc6d5f48816b444b210151d818fad187587b1fe6322eaffb9afa97cc5b8d6be done
-#12 exporting manifest list sha256:016704e91140a5fb26b9bfef9084476c6a18c6b113f14e23a9a4b289d69f9512 done
+#12 exporting layers 0.1s done
+#12 writing image sha256:bad1365dc154a7c57f2a23dabc13e1692bc6514ebf28def1fd5b79ec733d3d6e done
 #12 naming to docker.io/library/campusdesk:ek3-sdk done
-#12 unpacking to docker.io/library/campusdesk:ek3-sdk done
-#12 DONE 0.0s
+#12 DONE 0.1s
 TTL: valid one tick before 30 minutes, rejected at the boundary.

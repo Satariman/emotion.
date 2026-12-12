@@ -1,1 +1,1 @@
-sha256:ea6b0df6f89fda036853b584f24ee0c1466f2f8bf59154cbb53ada2cf2b4556c linux/arm64 user=app
+sha256:d9d4e2c98c73c2376912a763863129f206ede8a63da32f3620f4afb9699dcf50 linux/amd64 user=app

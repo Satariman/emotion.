@@ -194,6 +194,23 @@ class CampusRelease(unittest.TestCase):
             self.assertTrue(all(result == (401, {"error": "invalid_credentials"}) for result in outcomes))
             api.expect(429, "POST", "/auth/login", body={"login": "alice", "password": "invalid"})
 
+    def test_logout_preserves_other_session_and_access(self):
+        # A logout test with one token cannot detect revocation of every session.
+        with stand() as api:
+            first = api.login("alice")
+            second = api.login("alice")
+            self.assertNotEqual(first, second)
+            before = api.expect(200, "GET", "/me", second)
+            api.expect(204, "POST", "/auth/logout", first)
+            api.expect(401, "GET", "/me", first)
+            self.assertEqual(api.expect(200, "GET", "/me", second), before)
+            ticket = api.expect(201, "POST", "/tickets", second,
+                                {"title": "Session isolation", "description": "Independent session"})
+            self.assertEqual(ticket["ownerId"], before["id"])
+            api.expect(204, "POST", "/auth/logout", second)
+            api.expect(401, "GET", "/me", second)
+            print("Session isolation: logout revoked only its token; second session read and created a ticket.", flush=True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

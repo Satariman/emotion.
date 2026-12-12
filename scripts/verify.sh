@@ -13,6 +13,7 @@ git rev-parse HEAD:src > "$out"/source-tree.txt
 docker version --format '{{.Server.Version}}' > "$out"/docker-version.txt
 docker build --progress plain -t campusdesk:ek3 . 2>&1 | tee "$out"/build.log
 python3 tests/test_release.py 2>&1 | tee "$out"/tests.log
+scripts/test-crash.sh 2>&1 | tee "$out"/crash.log
 scripts/test-session.sh 2>&1 | tee "$out"/session.log
 scripts/scan.sh "$out" 2>&1 | tee "$out"/scans.log
 python3 tests/dast.py "$out"

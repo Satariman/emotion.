@@ -1,11 +1,11 @@
 Found Java version 17.0.21.1
-Available memory: 7922 MB
-Using JVM args: -Xmx1980m
-174 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-215 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-215 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-215 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-215 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Available memory: 15701 MB
+Using JVM args: -Xmx3925m
+312 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+386 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
 Job passiveScan-config set scanOnlyInScope = true
 Job requestor set url = http://api:8080/health
 Job requestor set method = GET
