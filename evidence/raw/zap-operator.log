@@ -1,11 +1,11 @@
 Found Java version 17.0.21.1
-Available memory: 15701 MB
-Using JVM args: -Xmx3925m
-304 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-375 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-375 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-375 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-375 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Available memory: 15983 MB
+Using JVM args: -Xmx3995m
+320 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+391 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+391 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+392 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+392 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
 Job passiveScan-config set scanOnlyInScope = true
 Job requestor set url = http://api:8080/health
 Job requestor set method = GET
@@ -19,7 +19,7 @@ Job requestor set responseCode = 200
 Job requestor set url = http://api:8080/bookings
 Job requestor set method = GET
 Job requestor set responseCode = 200
-Job requestor set url = http://api:8080/tickets/db087729-7c67-4412-88d7-263d18edff62
+Job requestor set url = http://api:8080/tickets/1cc8e696-50e2-4734-a9e7-2578e45fc273
 Job requestor set method = GET
 Job requestor set responseCode = 200
 Job requestor set url = http://api:8080/bookings/audit
@@ -39,7 +39,7 @@ Job requestor requesting URL http://api:8080/health
 Job requestor requesting URL http://api:8080/me
 Job requestor requesting URL http://api:8080/resources
 Job requestor requesting URL http://api:8080/bookings
-Job requestor requesting URL http://api:8080/tickets/db087729-7c67-4412-88d7-263d18edff62
+Job requestor requesting URL http://api:8080/tickets/1cc8e696-50e2-4734-a9e7-2578e45fc273
 Job requestor requesting URL http://api:8080/bookings/audit
 Job requestor requesting URL http://api:8080/audit
 Job requestor finished, time taken: 00:00:00

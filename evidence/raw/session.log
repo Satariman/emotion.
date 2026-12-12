@@ -18,13 +18,13 @@
 #5 transferring context: 489B done
 #5 DONE 0.0s
 
-#6 [build 2/7] WORKDIR /src
+#6 [build 3/7] COPY global.json .
 #6 CACHED
 
-#7 [build 3/7] COPY global.json .
+#7 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
 #7 CACHED
 
-#8 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
+#8 [build 2/7] WORKDIR /src
 #8 CACHED
 
 #9 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
@@ -37,8 +37,9 @@
 #11 CACHED
 
 #12 exporting to image
-#12 exporting layers 0.1s done
-#12 writing image sha256:bad1365dc154a7c57f2a23dabc13e1692bc6514ebf28def1fd5b79ec733d3d6e done
+#12 exporting layers
+#12 exporting layers 1.0s done
+#12 writing image sha256:9442a2751ab96ad45e852b6f78695875486154e4df77b8e34ba71221d92fa827 done
 #12 naming to docker.io/library/campusdesk:ek3-sdk done
-#12 DONE 0.1s
+#12 DONE 1.0s
 TTL: valid one tick before 30 minutes, rejected at the boundary.

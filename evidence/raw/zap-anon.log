@@ -1,11 +1,11 @@
 Found Java version 17.0.21.1
-Available memory: 15701 MB
-Using JVM args: -Xmx3925m
-312 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-386 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-387 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Available memory: 15983 MB
+Using JVM args: -Xmx3995m
+322 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+396 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+396 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+396 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+397 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
 Job passiveScan-config set scanOnlyInScope = true
 Job requestor set url = http://api:8080/health
 Job requestor set method = GET
@@ -28,7 +28,7 @@ Job requestor requesting URL http://api:8080/resources
 Job requestor requesting URL http://api:8080/bookings
 Job requestor finished, time taken: 00:00:00
 Job passiveScan-wait started
-Job passiveScan-wait finished, time taken: 00:00:01
+Job passiveScan-wait finished, time taken: 00:00:00
 Job report started
 Job report generated report /tmp/result.json
 Job report finished, time taken: 00:00:00
