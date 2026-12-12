@@ -10,6 +10,6 @@ test_session_and_storage_failure (__main__.CampusRelease.test_session_and_storag
 test_ticket_lifecycle_and_access (__main__.CampusRelease.test_ticket_lifecycle_and_access) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 8.647s
+Ran 8 tests in 11.233s
 
 OK

@@ -3,9 +3,9 @@
   "Trivy": {
     "Version": "0.74.0"
   },
-  "ReportID": "01a26a88-508f-7c12-8c48-dc9a1df713ac",
-  "CreatedAt": "2026-12-12T13:54:08.14379324Z",
-  "ArtifactID": "sha256:d9669850f979a92c6ab09483f879d0aa8fb2f7a4a83a30430f30396fd1a6d3bc",
+  "ReportID": "01a26a8e-e095-78c5-8256-b32cb456d57b",
+  "CreatedAt": "2026-12-12T14:01:18.229576357Z",
+  "ArtifactID": "sha256:01f8de6dee41b100a3cbffac0e50a7fbc09ffe9e2f779c85d35956dee68eab63",
   "ArtifactName": "/image.tar",
   "ArtifactType": "container_image",
   "Metadata": {
@@ -14,7 +14,7 @@
       "Family": "ubuntu",
       "Name": "24.04"
     },
-    "ImageID": "sha256:3ea09ebcc75f3e1f9b323256681a8ff1b647813f367702071ef36fdc02d6c5ed",
+    "ImageID": "sha256:2ee78327fd0f9e5c277803ebfd9776167ce5ee8be9cc48aec01b23e2eb792859",
     "DiffIDs": [
       "sha256:b12e2d4e7ee18919e8d34285a3f0d0862f2771bca3d9eb9a5a7cb5aa44544964",
       "sha256:4277bfae6f8d42ca8ca3653edaaa0ff388d12dc94cd8cad0e9f123e3b93dba17",
@@ -22,10 +22,10 @@
       "sha256:6b1576eedde805f377e805d487fe4b5ca6c176f6f7895430bddc0211ba3ed5b0",
       "sha256:5e8240958b60ec106447bd92ee95f4b98757ee17b9a0b024c02f63672885e1d7",
       "sha256:69fea691f06bd0644fd56ed20b90d0280f2fe8e16beaf3d78041735efc67d2b5",
-      "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d",
-      "sha256:4f9824cbaa2adb64f258669898ef32187a84a5a9c9fa90c084c44f4f755d416c",
-      "sha256:b5e1d25de23e2c42757daa001030ef29f39fa1c1ec70a2f9ab73853233e43440",
-      "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+      "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53",
+      "sha256:8e7f4751f248d58587400d6cb0d8fd24e6b813fe7a63a50ad54b45a59fcf6a9a",
+      "sha256:3831a55aa11085460e59a7e1897aaedeb2229a65286a189c3e3b5a17ffe375f0",
+      "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
     ],
     "RepoTags": [
       "campusdesk:ek3"
@@ -33,7 +33,7 @@
     "Reference": "campusdesk:ek3",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-12T13:53:09.742584794Z",
+      "created": "2026-12-12T14:00:11.829655899Z",
       "history": [
         {
           "created": "2026-12-02T18:58:34.508674165Z",
@@ -103,57 +103,57 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-12T13:53:06.484837749Z",
+          "created": "2026-12-12T14:00:07.466469662Z",
           "created_by": "USER root",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-12T13:53:06.484837749Z",
+          "created": "2026-12-12T14:00:07.466469662Z",
           "created_by": "RUN /bin/sh -c apt-get update     \u0026\u0026 DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade libc6=2.39-0ubuntu8.13     \u0026\u0026 rm -rf /var/lib/apt/lists/* # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-12T13:53:06.484837749Z",
+          "created": "2026-12-12T14:00:07.466469662Z",
           "created_by": "ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=true",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-12T13:53:06.52963862Z",
+          "created": "2026-12-12T14:00:07.476535353Z",
           "created_by": "WORKDIR /app",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-12T13:53:09.724833281Z",
+          "created": "2026-12-12T14:00:11.776871202Z",
           "created_by": "COPY --chown=app:app /store /data # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-12T13:53:09.742584794Z",
+          "created": "2026-12-12T14:00:11.829655899Z",
           "created_by": "COPY /out . # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-12T13:53:09.742584794Z",
+          "created": "2026-12-12T14:00:11.829655899Z",
           "created_by": "ENV HELPDESK_DATA_PATH=/data/store.json",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-12T13:53:09.742584794Z",
+          "created": "2026-12-12T14:00:11.829655899Z",
           "created_by": "USER app",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-12T13:53:09.742584794Z",
+          "created": "2026-12-12T14:00:11.829655899Z",
           "created_by": "EXPOSE map[8080/tcp:{}]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-12T13:53:09.742584794Z",
+          "created": "2026-12-12T14:00:11.829655899Z",
           "created_by": "ENTRYPOINT [\"dotnet\" \"Helpdesk.Api.dll\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -169,10 +169,10 @@
           "sha256:6b1576eedde805f377e805d487fe4b5ca6c176f6f7895430bddc0211ba3ed5b0",
           "sha256:5e8240958b60ec106447bd92ee95f4b98757ee17b9a0b024c02f63672885e1d7",
           "sha256:69fea691f06bd0644fd56ed20b90d0280f2fe8e16beaf3d78041735efc67d2b5",
-          "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d",
-          "sha256:4f9824cbaa2adb64f258669898ef32187a84a5a9c9fa90c084c44f4f755d416c",
-          "sha256:b5e1d25de23e2c42757daa001030ef29f39fa1c1ec70a2f9ab73853233e43440",
-          "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53",
+          "sha256:8e7f4751f248d58587400d6cb0d8fd24e6b813fe7a63a50ad54b45a59fcf6a9a",
+          "sha256:3831a55aa11085460e59a7e1897aaedeb2229a65286a189c3e3b5a17ffe375f0",
+          "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         ]
       },
       "config": {
@@ -227,19 +227,19 @@
       },
       {
         "Size": 17792000,
-        "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+        "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
       },
       {
         "Size": 1536,
-        "DiffID": "sha256:4f9824cbaa2adb64f258669898ef32187a84a5a9c9fa90c084c44f4f755d416c"
+        "DiffID": "sha256:8e7f4751f248d58587400d6cb0d8fd24e6b813fe7a63a50ad54b45a59fcf6a9a"
       },
       {
         "Size": 1536,
-        "DiffID": "sha256:b5e1d25de23e2c42757daa001030ef29f39fa1c1ec70a2f9ab73853233e43440"
+        "DiffID": "sha256:3831a55aa11085460e59a7e1897aaedeb2229a65286a189c3e3b5a17ffe375f0"
       },
       {
         "Size": 2878464,
-        "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+        "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
       }
     ]
   },
@@ -2478,7 +2478,7 @@
             "libc6@2.39-0ubuntu8.13"
           ],
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "InstalledFiles": [
             "/usr/bin/getconf",
@@ -2540,7 +2540,7 @@
             "libgcc-s1@14.2.0-4ubuntu2~24.04.1"
           ],
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "InstalledFiles": [
             "/usr/lib/x86_64-linux-gnu/gconv/ANSI_X3.110.so",
@@ -8335,7 +8335,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:2fe6db6bfd76097a79b5f5b5bab5e63121fd0e74f61ccf409e94446844e0211a",
+          "Fingerprint": "sha256:7c14ef7750015bc97d2f04deee47450d485e43f5218d900fa5295fd4cc5d333b",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -8431,7 +8431,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:b705255310f52ed3ae58849b05fe0da168fe9fd828fd66b3ba7a3414a16b98c3",
+          "Fingerprint": "sha256:8613497f51cdf58cecd955eb4605344d84f629bb0e4fc9147d20ffa074a5a22e",
           "Title": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
           "Description": "A flaw was found in dash. When built without libc fnmatch, the internal pmatch() matcher implements * by unbounded recursion over candidate positions. A local user who can plant filenames, or otherwise feed that matcher, can make a short multi-star pattern such as *.*.*.*.*.tar.gz consume excessive CPU.",
           "Severity": "MEDIUM",
@@ -8477,7 +8477,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:8bea71b571618abdeb6a81151200d0fcba31cbe2226bfb5c54efec7434a537eb",
+          "Fingerprint": "sha256:4f011540866c734f02b97c135fb727deff96b8090725455d41027e8541e7d38c",
           "Title": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
           "Description": "A flaw was found in dash. The printf builtin reserves four bytes before converting a Unicode \\u or \\U escape, but the multi-byte token can need five or six bytes. A local user who can supply such an escape to dash printf or echo %b, including through dash -c and a positional argument, can write one or two bytes past that reservation.",
           "Severity": "MEDIUM",
@@ -8523,7 +8523,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:e4297e389904d235a7b6e34f9c46a47c1fcd97505c5e5b59a7fe108f257ed757",
+          "Fingerprint": "sha256:ba109587a202824764b841cd8749f423c8d4bb10b30693ed310d987ae2b32337",
           "Title": "A directory traversal bug was discovered when unpacking 3.0 (quilt) so ...",
           "Description": "A directory traversal bug was discovered when unpacking 3.0 (quilt) source packages, where the packaging tarball could contain the quilt database directory (.pc) with attacker controlled symlinks, where that in combination with patches that would fail to apply, could be used to make the code used to restore the backup files to either modify or remove the files pointed to by the attacker controlled symlinks.",
           "Severity": "MEDIUM",
@@ -8562,7 +8562,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:87ed9b96bedf02c9569b7c69b49b595ae892713dcf4b6bc56e112818fd5b0214",
+          "Fingerprint": "sha256:509c39c8a72013c683554d81213461f37ba4da9cb7a31d47053106624cd1e5f3",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -8676,7 +8676,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:4b4cb94839e07d4b5e3d7ca105dee5dea8ec792dc938dc48f6d0680a81065451",
+          "Fingerprint": "sha256:3623493f2f5332cef5373ffe816988c1ac543b26fa0a5f8de8a05ec48bfd391b",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -8754,7 +8754,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:a608af69221dc60d627e91a10020a01e8c348c742523300038b384f580a58ebe",
+          "Fingerprint": "sha256:653ddea7dc5140b47a4146d9233c5b69e631bc9c52deb1ed0ad46583569e789d",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -8832,7 +8832,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:300bbe917f2d8655732cd0564885a2a8e6571b5c2ce569d65b4f7ffcdf69679d",
+          "Fingerprint": "sha256:495a7731f6ecfe855bc1ca3bddd10e6f5341ec224d23694770b9a12e550afa9b",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -8909,7 +8909,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:ea529d7e99489c1d90903e8f204c4e98891627a4f8384164087159682bfc4661",
+          "Fingerprint": "sha256:05602d8a70989e7a32c9ed4d41963f49765b321502932492a47d730191c12844",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "MEDIUM",
@@ -8986,7 +8986,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:e3d4f8f5a42ef5adb1ca6ffa229c29c6e4cdcffd25b57062984d1de399be2004",
+          "Fingerprint": "sha256:3ce864b97640fdf722714dc0cb3954c1054ea0e3edff3aca10f7dc4293bef0c0",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -9034,7 +9034,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:676b1efa58a688432fd0e9970a409ea0d7d0777e52b8c8bf566af4375a88048c",
+          "Fingerprint": "sha256:719a548ecd96a2c5d4cc2c2b69b08f90689ffcef52885886eae6e9f881bf21db",
           "Title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
           "Description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
           "Severity": "LOW",
@@ -9089,7 +9089,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:8fa89535f71cce85428e2406216a9ba8b3e0ee1c9a2f33694013a4e60508feae",
+          "Fingerprint": "sha256:830988e5f33a6abafbb55acf3e22889f2e60cbf9b76987164c519adc2fed2bfa",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -9176,7 +9176,7 @@
           "InstalledVersion": "2.39-0ubuntu8.13",
           "Status": "affected",
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "SeveritySource": "ubuntu",
           "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
@@ -9185,7 +9185,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:08d54627cf18b406e8560b8b6c43c7d7f4937b24539108e81edb5c8c8343334f",
+          "Fingerprint": "sha256:334c90f8d99b21b7bdf22b2b962b65de4a9e94c91af3f40ebed2e96357d13159",
           "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
           "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
           "Severity": "MEDIUM",
@@ -9224,7 +9224,7 @@
           "InstalledVersion": "2.39-0ubuntu8.13",
           "Status": "affected",
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "SeveritySource": "ubuntu",
           "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
@@ -9233,7 +9233,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:072646e46b83d3a054c3ae577f40984b9b9bebf3ae959212061f8e3e5d65a60e",
+          "Fingerprint": "sha256:d2f7238aba113150e8daa8a3f352d8666f5008591ca3a240068346d4ac09fec4",
           "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "MEDIUM",
@@ -9263,7 +9263,7 @@
           "InstalledVersion": "2.39-0ubuntu8.13",
           "Status": "affected",
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "SeveritySource": "ubuntu",
           "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
@@ -9272,7 +9272,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:a160d1a71d1572c710261f38762dcc0a9b8198fdf378435a2fd02fbd363ce1a6",
+          "Fingerprint": "sha256:9deb227586ff902da893f26914966ba2cf7c84d3d727cbd9a1cd8d17a9e5c9f7",
           "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
           "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
           "Severity": "MEDIUM",
@@ -9311,7 +9311,7 @@
           "InstalledVersion": "2.39-0ubuntu8.13",
           "Status": "affected",
           "Layer": {
-            "DiffID": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+            "DiffID": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
           },
           "SeveritySource": "ubuntu",
           "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
@@ -9320,7 +9320,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:3b4257f0fb5432d96f828e440e521d894829edaf9affc7e1f0c59eab7a9ee0a9",
+          "Fingerprint": "sha256:6177ef1cab32330cb15359af7428af937a3771b8708b31b480afa8bff3c200ef",
           "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "MEDIUM",
@@ -9360,7 +9360,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:a5d162d265b52e34d5dca15b115ad719855d19ace9d05fd11ac21b563f78eaea",
+          "Fingerprint": "sha256:200bdc225aea7930483b28c280e02cbead2ae47c0d40ee7fcc4e92c69db9b400",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -9474,7 +9474,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:40b417aaa4fad2100c621d46c1e61b2680bfd1e79be3e7b3d71830d2f2e7ff27",
+          "Fingerprint": "sha256:3835cd042582ab3161a0f074161d32593b46b839a14e45c4b0e52baca9af3d53",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -9552,7 +9552,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:2c1e95c66290df6562cd5cae309787e6571abd0d7ad84d9bd0d94923861e3ef3",
+          "Fingerprint": "sha256:80909b3a1b12098393d793d1cca846788f7705933f8515155f74ce12805c429b",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -9630,7 +9630,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:4cc0ec71cc62775d68f758d2e98cb70d212c179ceec88dd9c99b0af2b2ed6404",
+          "Fingerprint": "sha256:8a3bba76816f9b774f02be70ce15fa6b10b1ed221b6beb00a09f368670a32511",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -9707,7 +9707,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:eecd6e4cfec9821de6458af09bfdbc9a0a4e3090583db88670e64457e93c4bbe",
+          "Fingerprint": "sha256:bff7d1171a567909cfc0ae2897d2ea4c907b460c2d972a651bdf8629dd847125",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "MEDIUM",
@@ -9784,7 +9784,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:e4f3c0c3cfbf4b70df84a66de65011031264ef5571652b15f1a11a182be1725b",
+          "Fingerprint": "sha256:efa5330cd6b4c0e363f2e84cf8bee12447ba66b4e8dec76498401e3d55ecd572",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -9832,7 +9832,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:8a006f37e745cbb55f98724b96b3e0eae68b57f1dcea82c31e8f147d79414834",
+          "Fingerprint": "sha256:0fb32190e3a827744b8fbaaf64fa12e6cda122f087d6bc55e41b146ef22939e2",
           "Title": "The certificate authentication info handling in gnutls from 2.5.9 up t ...",
           "Description": "The certificate authentication info handling in gnutls from 2.5.9 up to 3.8.13 does not reset the certificate count and list pointer when re-allocation of raw_certificate_list fails, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
           "Severity": "MEDIUM",
@@ -9874,7 +9874,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:527e5063e8e5f042c990f77ed73616aa86866401f16b69afefb868ae2839d40c",
+          "Fingerprint": "sha256:670194f0e8736a5640cca3ef2dfd3ff05a9343e6e568e1521c609a4491b495ab",
           "Title": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not ...",
           "Description": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not return after detecting a memory allocation failure when copying the PSK username, which allows remote attackers to cause a denial of service for a peer under heap pressure.",
           "Severity": "MEDIUM",
@@ -9916,7 +9916,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:5bda6aa44fa82c2917ee87587314d503fb2c650747e503b0ee8d62d654199a9b",
+          "Fingerprint": "sha256:7fdc7d6adc762febd827056c584339a68cd691de42512a803e7f187826375264",
           "Title": "gnutls: gnutls: Information disclosure via contradictory Key Usage and Extended Key Usage extensions",
           "Description": "GnuTLS v3.8.13 does not reject end-entity X.509 certificates that contain a contradictory combination of Key Usage (KU) and Extended Key Usage (EKU). NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
           "Severity": "MEDIUM",
@@ -9962,7 +9962,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:a803271821e658e4f7f6899082796e040d4491b3c9ae1b0cef25eef2aaf2e566",
+          "Fingerprint": "sha256:c0872817d402198d00488e6b82ebe42dc3f01b68d0996372dd3203250072d67c",
           "Title": "gnutls: gnutls: Information disclosure via hostname verification bypass",
           "Description": "GnuTLS v3.8.13 can perhaps unexpectedly trust a certificate on the basis of Common Name when Subject Alternative Name has an SRV otherName (1.3.6.1.5.5.7.8.7) whose value is an OCTET STRING. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
           "Severity": "MEDIUM",
@@ -10007,7 +10007,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:047e24a6d62945b23915377c1df23d667be89afaca9078e2363a029c9bcb5ac8",
+          "Fingerprint": "sha256:aaedd59715bb2aa3723b25c8692e8d75c112097376d722c8b24bb5db8ac7aee2",
           "Title": "gnutls: gnutls: Cross-domain certificate restriction bypass via incomplete X.509 validation",
           "Description": "In GnuTLS v3.8.13, an excluded msUPN/SRV otherName is never checked. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
           "Severity": "MEDIUM",
@@ -10053,7 +10053,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:9c219f812545d8e22fcb5401b054f36b23b8e9fb6fc4770f24d5f7a50d4d436e",
+          "Fingerprint": "sha256:a68827bbd72f1b4f9397515a30572c4d1701a79998b2c2ceb06fe0f0bbb72d93",
           "Title": "gnutls: gnutls: legitimate user certificates incorrectly rejected causing denial of service",
           "Description": "GnuTLS v3.8.13 does not properly enforce name constraints, as demonstrated by a permitted subtree violation for \"EE O=Evil accepted although outside permitted O=Good.\" NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
           "Severity": "MEDIUM",
@@ -10101,7 +10101,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:dcf69c4a9a6307a81e1338a690df0f01fad9047a5936bb072ffe97921cf56b90",
+          "Fingerprint": "sha256:d5ce67b9258c44fc29d75553a17830a3ccc57c81705edced0e240166107eddbc",
           "Title": "gnutls: gnutls: certificates with invalid extensions incorrectly accepted",
           "Description": "GnuTLS v3.8.13 does not reject a critical keyUsage extension when it cannot be processed, such as when extnValue is an ASN.1 NULL (05 00) instead of a BIT STRING. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
           "Severity": "MEDIUM",
@@ -10147,7 +10147,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:99557a6103c355e379ec38cdb122bb85b2074c496e8ff9db2b50cdfc80be8f6c",
+          "Fingerprint": "sha256:aa41458f289f4716f3ee855cffac6fcedc27d3b25d8769c663e7845744c84769",
           "Title": "ICU4C through 79.1 contains a use-after-free and double free vuln ...",
           "Description": "ICU4C through 79.1 contains a use-after-free and double free vulnerability in the x11-compound-text converter because cloning shares the extraInfo block without a safeClone handler. Attackers who control the charset name passed to ucnv_open() in applications calling ucnv_setSubstString() or cloning converters can corrupt the heap, causing crashes and potentially code execution.",
           "Severity": "MEDIUM",
@@ -10190,7 +10190,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:69d6967e30a83dd4ccd1fb7419dbe1a887be2722798d5e1883d83bd9963701bd",
+          "Fingerprint": "sha256:5d8761b375d0c05731bd39476f4684000782056a8f50970b0119b3be4e4b0c66",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -10287,7 +10287,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:07f7e2be50ddc87a12221e41645ba0d3fa2407256d7c101a8edfc4260ee01730",
+          "Fingerprint": "sha256:0906cf07cbb91fb4497e274f1348e34fae7fc318a0d996163ae2f7aeed62d1f2",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -10383,7 +10383,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:3b87f9462bb52a683aa0439e297ed879b9c2787973141c6d6310fd39e3698d8d",
+          "Fingerprint": "sha256:23a053fd4f11796c373bf16ccd302e7da1997c9065bde41b81abe33272e6543d",
           "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
           "Description": "Issue summary: An application that passes additional authenticated data to\nEVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authenticate within a message\nis silently left unauthenticated. An attacker can forge the AAD in messages\nsent or received by such an application.\n\nCWE: CWE-345: Insufficient Verification of Data Authenticity\n\nDescription: AES-SIV in the default provider is an AEAD mode, and\nEVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece\nof additional authenticated data (AAD) into the S2V state before the tag is\ncomputed. When an application supplies AAD after the plaintext,\naes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already\nbeen computed and that state is never read again. The call returns success and\nleaves nothing on the error queue.\n\nOnly applications that use AES-SIV through the default provider and pass AAD\nin that order are exposed. The usual sequence, setting the tag and supplying\nAAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS\nimplementations do not use AES-SIV this way. Other AEAD ciphers either reject\nlate AAD or authenticate it.\n\nA signer that supplies AAD after the plaintext produces a tag covering only\nthe AAD sent before it, so an attacker can drop the later AAD and the message\nstill verifies. The severity is Low because the flaw depends on an unusual\ncall order chosen by the application.\n\nFIPS impact: no\nThe AES-SIV algorithms are not FIPS validated.",
           "Severity": "MEDIUM",
@@ -10433,7 +10433,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:6bfb2a454c07c7c03c8edcbb0d2f1f03071fd5d06d8e758b171e37a83406c508",
+          "Fingerprint": "sha256:319fe8482beb8961fab3ad1e8d6c827615ff6dac6face2d8281e8d817e91a892",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -10482,7 +10482,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:f3604e830eec4add9da3e3c0bcc143bfd740eae5e00ec51ade4090d00710554a",
+          "Fingerprint": "sha256:4c0d3c7d55b3a0c43f7ca5bbf107d60c3b71890b7a8ae563b80b295369d1e539",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -10588,7 +10588,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:164de8c4f94e8776b5a8c01c8387103bb9cb10e9032799485b1130ae5a3a0b25",
+          "Fingerprint": "sha256:d1fae1e0e54d06fce83100c85ea6524a526bcb132b5d0a3c3b3ccb48afe02f16",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -10702,7 +10702,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:37bf3b29c66bb76cf8bfb08f9a0c58129ffabfb3ca65144d2923963d2b3a7eb2",
+          "Fingerprint": "sha256:3f7ba89201683ce63fc1b52fccfccf15a6f2dbd5e3a86bb7c99d40c08653a8b8",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -10780,7 +10780,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:411d4a9dd751af861804151a2121b645795ce474b2c8682eefe0762cf4a698a4",
+          "Fingerprint": "sha256:7d33e9c4c8a06dce9cc4a26424dfe41d807232648e312011bba47d98d5055ae0",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -10858,7 +10858,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:5f1560c8188e034df05f2b57ca4e907bb40c3ccf742f3e89dccc932e9cf774bf",
+          "Fingerprint": "sha256:d52aaea204bf3b503fb240dfe7b8d414016a4a00f436614c081798689397042e",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -10935,7 +10935,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:2bc261521fffd05b8dd3b653499a39ef181297637910c956a3f156734db8b770",
+          "Fingerprint": "sha256:fa76ff0b24d4f5e7896d11dcafe825f157cba1ad09e0523ad799952d1dbf9c29",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "MEDIUM",
@@ -11012,7 +11012,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:48415891d015cf9c4bf9e31a4906d792ed6561ab212366fa8521bbc3ec600520",
+          "Fingerprint": "sha256:04d46daca720dcc9578f3abaffa07a3b43f03d54463df176431790691f9ab10e",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -11060,7 +11060,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:023206eae86bf178ed1423eb8e074390bca593b6bdb452994c55daf05bce65b8",
+          "Fingerprint": "sha256:21693d259394bf9561e3bd954e84637d0e8dc478e843c0ceeed0cf29b98c9574",
           "Title": "sandboxed-containers: kernel: systemd-gpt-auto-generator: Guest Data Leakage in Confidential Computing (Sandboxed Containers)",
           "Description": "A flaw was found in the interaction between systemd-gpt-auto-generator and \nconfidential computing guest VM images in OpenShift Sandboxed Containers \n(confidential peer pods). systemd-gpt-auto-generator automatically discovers \nand mounts GPT partitions by type GUID at boot with no user confirmation. In \nthe confidential computing threat model, where the host/hypervisor is the \nadversary, a malicious host can inject partitions into the guest's virtual \ndisk. Most critically, injecting a swap partition causes the guest kernel to \npage out TEE-encrypted memory to a host-controlled block device, breaking the \nconfidentiality guarantee of the hardware TEE (AMD SEV-SNP, Intel TDX).\n\nThe PodVM images use a GPT-partitioned disk with dm-verity on the root \npartition. However, the roothash= kernel parameter only disables root \nauto-discovery — non-root partitions (swap, /home, /var, /srv, /var/tmp) are \nstill auto-discovered and mounted. The generator is shipped unmasked in the \nRHEL systemd-udev subpackage, and no kernel command line parameter in the \nmeasured UKI addon disables it. Additionally, the PodVM measurement script \ncaptures PCRs 3, 9, 11, and 12, but not PCR 5 (GPT partition table), so \npartition table modifications are not detected by remote attestation.",
           "Severity": "MEDIUM",
@@ -11251,7 +11251,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:54078bf233687496331f0269ec820ca378517cd2a6f2fa30218af86879bc7a0b",
+          "Fingerprint": "sha256:a9d58d2e43d0a944faace72a70e57cec321128f07bde5992409006acba9005cd",
           "Title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
           "Description": "In systemd 259, systemd-journald can send ANSI escape sequences to the terminals of arbitrary users when a \"logger -p emerg\" command is executed, if ForwardToWall=yes is set.",
           "Severity": "LOW",
@@ -11303,7 +11303,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:ebc787f09ca4f7777dd1b441aa528b1b87f47a91c751192ef7f4fe2a18bf7f37",
+          "Fingerprint": "sha256:eebec247751bef7562885011f79fd1a5fee00d92b9ea41fde8357d44bd92107a",
           "Title": "sandboxed-containers: kernel: systemd-gpt-auto-generator: Guest Data Leakage in Confidential Computing (Sandboxed Containers)",
           "Description": "A flaw was found in the interaction between systemd-gpt-auto-generator and \nconfidential computing guest VM images in OpenShift Sandboxed Containers \n(confidential peer pods). systemd-gpt-auto-generator automatically discovers \nand mounts GPT partitions by type GUID at boot with no user confirmation. In \nthe confidential computing threat model, where the host/hypervisor is the \nadversary, a malicious host can inject partitions into the guest's virtual \ndisk. Most critically, injecting a swap partition causes the guest kernel to \npage out TEE-encrypted memory to a host-controlled block device, breaking the \nconfidentiality guarantee of the hardware TEE (AMD SEV-SNP, Intel TDX).\n\nThe PodVM images use a GPT-partitioned disk with dm-verity on the root \npartition. However, the roothash= kernel parameter only disables root \nauto-discovery — non-root partitions (swap, /home, /var, /srv, /var/tmp) are \nstill auto-discovered and mounted. The generator is shipped unmasked in the \nRHEL systemd-udev subpackage, and no kernel command line parameter in the \nmeasured UKI addon disables it. Additionally, the PodVM measurement script \ncaptures PCRs 3, 9, 11, and 12, but not PCR 5 (GPT partition table), so \npartition table modifications are not detected by remote attestation.",
           "Severity": "MEDIUM",
@@ -11494,7 +11494,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:3dd557282861a20e29cd2775198c22c5a4bf39eed6e7cf8e339fb161afcbe331",
+          "Fingerprint": "sha256:008f8862266f741628a6ee89c40da3b0eec6e43d17f862157a2bfeac16c0385c",
           "Title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
           "Description": "In systemd 259, systemd-journald can send ANSI escape sequences to the terminals of arbitrary users when a \"logger -p emerg\" command is executed, if ForwardToWall=yes is set.",
           "Severity": "LOW",
@@ -11547,7 +11547,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:c56d496166ff01a6332ee7ac615d806261e20bf9247b896de69de487e0706208",
+          "Fingerprint": "sha256:4858877dc3abfcc26c0cba5b29ed43d8beee6d786c11071ff5efbed975ec7bd4",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -11644,7 +11644,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:8fd52617a498fd95cc4216193790a4d2a32876a09df25899bc6d9917b5bcdaa8",
+          "Fingerprint": "sha256:3b60ce8de88e1a02d7235c309255343b1911ea903ad0a91795978faf5decf393",
           "Title": "zstd: Zstandard Information Disclosure via Uninitialized Buffer",
           "Description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.",
           "Severity": "MEDIUM",
@@ -11708,7 +11708,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:a30a056dd84a55c263dd14ce25f05667ae1e34fcfbc143b8ff5b3b490546411d",
+          "Fingerprint": "sha256:e78f7c1f1417cd7ad13551c4a285f1bb369d64f713dd1cd5dbd0c24db3f37b85",
           "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
           "Description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
           "Severity": "LOW",
@@ -11771,7 +11771,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:1f7267a9406e8239a95cb8e45648357fb7651f52dda7deca5808924a55c65b31",
+          "Fingerprint": "sha256:ec06e9cef3df3767184277019407026ca5e1c9e178ff7e0ec7aa6c0be16a38fa",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -11867,7 +11867,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:8d20868daa6eca4507b6aa033fd17c47c3269fe1441b92674a6eff71d87c69b5",
+          "Fingerprint": "sha256:af8b25ccab46e9fa8bb556346eed83e55a77dde47e1fa3d6b65c7f071b0ada48",
           "Title": "openssl: openssl: Message forgery via improper processing of additional authenticated data in AES-SIV",
           "Description": "Issue summary: An application that passes additional authenticated data to\nEVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authenticate within a message\nis silently left unauthenticated. An attacker can forge the AAD in messages\nsent or received by such an application.\n\nCWE: CWE-345: Insufficient Verification of Data Authenticity\n\nDescription: AES-SIV in the default provider is an AEAD mode, and\nEVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece\nof additional authenticated data (AAD) into the S2V state before the tag is\ncomputed. When an application supplies AAD after the plaintext,\naes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already\nbeen computed and that state is never read again. The call returns success and\nleaves nothing on the error queue.\n\nOnly applications that use AES-SIV through the default provider and pass AAD\nin that order are exposed. The usual sequence, setting the tag and supplying\nAAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS\nimplementations do not use AES-SIV this way. Other AEAD ciphers either reject\nlate AAD or authenticate it.\n\nA signer that supplies AAD after the plaintext produces a tag covering only\nthe AAD sent before it, so an attacker can drop the later AAD and the message\nstill verifies. The severity is Low because the flaw depends on an unusual\ncall order chosen by the application.\n\nFIPS impact: no\nThe AES-SIV algorithms are not FIPS validated.",
           "Severity": "MEDIUM",
@@ -11917,7 +11917,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:bfc84e77e61dacce523bb97806750c2a0a85b62a1cc9f2c5b586c689dac34d86",
+          "Fingerprint": "sha256:2ef26dd343416bc35f0af39644d29b54b3acad8da6213e1864f751a3460dafac",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -11966,7 +11966,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:0b4ba875a538e59309a6796895e0d05034e2ea6288a5ce275a51472a994147e2",
+          "Fingerprint": "sha256:876881a05757d06a4132ed4bcf9c79a42ba67ac19ccffcd6ec2fe56e1fda69f7",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -12071,7 +12071,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:77eafea0670fe14b58649fedbf38ffda962df004cd63357e424f0917e5aca835",
+          "Fingerprint": "sha256:938be2a672a3d67fdb16275aad39995f08fc7d3a838825dc7d1f99258b4b8cdc",
           "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
           "Description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
           "Severity": "LOW",
@@ -12133,7 +12133,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:04842a8a51f2017f05ed95e8f22b79334a8789674cf6e2c33eb4ab2036764c3b",
+          "Fingerprint": "sha256:0df71b0fb6325f219d1bcf5369426fa451cbd14b5d81ae638ce99094894cb150",
           "Title": "CPAN::Meta::YAML versions before 0.021 for Perl take quadratic time to ...",
           "Description": "CPAN::Meta::YAML versions before 0.021 for Perl take quadratic time to load a value containing a long run of whitespace.\n\nCPAN::Meta::YAML reads and writes a subset of YAML for CPAN Meta files.\n\nTrailing whitespace is stripped from each scalar value with s/\\s*\\z//. Because \\s* can match the empty string, the match is attempted at every offset, and inside a run of whitespace followed by another character each attempt scans the rest of the run before failing. The time grows with the square of the run's length.\n\nAn attacker who can supply a YAML document can exhaust CPU with a single long line.",
           "Severity": "MEDIUM",
@@ -12173,7 +12173,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:36e6fedbcc57602f3e782bbbe572887bd23adb018006a47b562a88edd948f4db",
+          "Fingerprint": "sha256:c09a61c4cb2d4f6fab23ce2fdb58c3b0f5343970f31ebab3e1de3f5756cc1844",
           "Title": "Net::FTP versions before 3.17 for Perl connect the passive data channe ...",
           "Description": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client.",
           "Severity": "MEDIUM",
@@ -12216,7 +12216,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:fb615342a2955337649b2aee045f883fe01f87548ce5f0d2a363915a3bcd1b77",
+          "Fingerprint": "sha256:25303439c9883d34c3fb12cfef1c1291de0978766a0bbeaebcf99f19afd7ddfc",
           "Title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
           "Description": "A TOCTOU (Time-of-Check Time-of-Use) vulnerability in GNU tar's incremental dumpdir 'X' rename handling allows a local attacker with write access to a directory being backed up to influence the restore process if the attacker has access to the system where the restore is being performed. During restoration, files or directories may be created, renamed or overwritten outside the intended extraction directory. This could lead to unauthorized file modification or, in some cases, privilege escalation. Exploitation does not require the attacker to modify or craft the archive, and standard backup and restore workflows—including extracting into a newly created directory without using the -P option do not mitigate the issue.",
           "Severity": "MEDIUM",
@@ -12291,7 +12291,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:ecb737396ddc9d4506f31604ed64bf7f334a60f0fd14f35fed38ad1f0d4969ec",
+          "Fingerprint": "sha256:6be1e461d67d147b201cea6a774b0c9f55ff640367b6e0bb77db8ac617ad0a50",
           "Title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
           "Description": "A flaw was found in GNU tar. When extracting an archive with the --one-top-level option, hardlink targets are not confined to the designated top-level directory and may resolve relative to the extraction working directory. A crafted archive can create hardlinks that escape the intended boundary and, when combined with a preexisting symbolic link under the working directory, may allow writing outside that boundary during a single extraction.",
           "Severity": "MEDIUM",
@@ -12366,7 +12366,7 @@
             "Name": "Ubuntu CVE Tracker",
             "URL": "https://git.launchpad.net/ubuntu-cve-tracker"
           },
-          "Fingerprint": "sha256:19c9b5ed250061843746c3f80d94d34cf634de582a07e5f0b968e9cac43ab97d",
+          "Fingerprint": "sha256:13e1b32e09454ca16e14309fd88b5a1f03837da0c7231a33706d68321b226719",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "MEDIUM",
@@ -12459,7 +12459,7 @@
           "Version": "1.0.0",
           "Relationship": "root",
           "Layer": {
-            "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+            "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
           },
           "Locations": [
             {
@@ -12480,7 +12480,7 @@
           "Indirect": true,
           "Relationship": "indirect",
           "Layer": {
-            "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+            "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
           },
           "Locations": [
             {
@@ -12504,7 +12504,7 @@
             "Microsoft.OpenApi/1.6.14"
           ],
           "Layer": {
-            "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+            "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
           },
           "Locations": [
             {
@@ -12528,7 +12528,7 @@
             "Swashbuckle.AspNetCore.Swagger/6.9.0"
           ],
           "Layer": {
-            "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+            "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
           },
           "Locations": [
             {
@@ -12549,7 +12549,7 @@
           "Indirect": true,
           "Relationship": "indirect",
           "Layer": {
-            "DiffID": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+            "DiffID": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
           },
           "Locations": [
             {

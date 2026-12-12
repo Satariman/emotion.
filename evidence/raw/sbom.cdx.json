@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:81ae12e5-fcc5-4b5c-9427-1d0a92af12a3",
+  "serialNumber": "urn:uuid:0f4ce2e4-17eb-4053-8249-7caf8d75f256",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T13:54:16+00:00",
+    "timestamp": "2026-12-12T14:01:25+00:00",
     "tools": {
       "components": [
         {
@@ -20,21 +20,25 @@
       ]
     },
     "component": {
-      "bom-ref": "31fad4fa-f526-4501-84d6-8fd94a663d04",
+      "bom-ref": "4012c83c-5291-47c7-8047-60a16612bb65",
       "type": "container",
       "name": "/image.tar",
       "properties": [
         {
           "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:3831a55aa11085460e59a7e1897aaedeb2229a65286a189c3e3b5a17ffe375f0"
+        },
+        {
+          "name": "aquasecurity:trivy:DiffID",
           "value": "sha256:4277bfae6f8d42ca8ca3653edaaa0ff388d12dc94cd8cad0e9f123e3b93dba17"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:4f9824cbaa2adb64f258669898ef32187a84a5a9c9fa90c084c44f4f755d416c"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -50,7 +54,7 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+          "value": "sha256:8e7f4751f248d58587400d6cb0d8fd24e6b813fe7a63a50ad54b45a59fcf6a9a"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -58,15 +62,11 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:b5e1d25de23e2c42757daa001030ef29f39fa1c1ec70a2f9ab73853233e43440"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
           "value": "sha256:f957f2c84cc0bd7a4d43e3be0b621117ace03b55099d70c1c27c4dd4df3cd011"
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:3ea09ebcc75f3e1f9b323256681a8ff1b647813f367702071ef36fdc02d6c5ed"
+          "value": "sha256:2ee78327fd0f9e5c277803ebfd9776167ce5ee8be9cc48aec01b23e2eb792859"
         },
         {
           "name": "aquasecurity:trivy:Labels:org.opencontainers.image.version",
@@ -93,37 +93,23 @@
   },
   "components": [
     {
-      "bom-ref": "0f9f43ac-ca7d-48b0-900d-9bd04ed21d88",
-      "type": "application",
-      "name": "app/Helpdesk.Api.deps.json",
+      "bom-ref": "661e99e1-5ed8-41b6-9235-852cb9424b5e",
+      "type": "operating-system",
+      "name": "ubuntu",
+      "version": "24.04",
       "properties": [
         {
           "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
+          "value": "os-pkgs"
         },
         {
           "name": "aquasecurity:trivy:Type",
-          "value": "dotnet-core"
+          "value": "ubuntu"
         }
       ]
     },
     {
-      "bom-ref": "aa65d0aa-bb18-4c2a-a665-faf0a570ed8f",
-      "type": "application",
-      "name": "usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.16/Microsoft.AspNetCore.App.deps.json",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "dotnet-core"
-        }
-      ]
-    },
-    {
-      "bom-ref": "b0a1c86a-f337-45aa-8260-c73179e438ce",
+      "bom-ref": "bc4c4c9d-e90b-4ccf-be44-d339a2799d6f",
       "type": "application",
       "name": "usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/Microsoft.NETCore.App.deps.json",
       "properties": [
@@ -138,18 +124,32 @@
       ]
     },
     {
-      "bom-ref": "de9fabcc-d3f1-4ff6-9552-98db6b7d2448",
-      "type": "operating-system",
-      "name": "ubuntu",
-      "version": "24.04",
+      "bom-ref": "bcde46e3-ca40-400f-b5c9-fa9aee2c98c0",
+      "type": "application",
+      "name": "app/Helpdesk.Api.deps.json",
       "properties": [
         {
           "name": "aquasecurity:trivy:Class",
-          "value": "os-pkgs"
+          "value": "lang-pkgs"
         },
         {
           "name": "aquasecurity:trivy:Type",
-          "value": "ubuntu"
+          "value": "dotnet-core"
+        }
+      ]
+    },
+    {
+      "bom-ref": "c46fe853-4c94-4ada-b8be-f2f2d2a62c6c",
+      "type": "application",
+      "name": "usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.16/Microsoft.AspNetCore.App.deps.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "dotnet-core"
         }
       ]
     },
@@ -2137,7 +2137,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+          "value": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -2190,7 +2190,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:7a13a64b89134e246c495536fdc4712added5f4f9b7c42ee9e7a104c7b12cd7d"
+          "value": "sha256:13c3e921c259c7bae6dff2c4fba6f7e93f934ca068ded798e573e436d7fa8c53"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -6955,7 +6955,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -7018,7 +7018,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -7039,7 +7039,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -7060,7 +7060,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -7081,7 +7081,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:5833f9752d8b3d705e5e431804f5354d57a36dd52e3d5544a6a4c107653a6460"
+          "value": "sha256:0be0b3e016aaba5225ce00061c3f88fb79310ccea6ba4b03867a29b6b3b199bb"
         },
         {
           "name": "aquasecurity:trivy:PkgID",
@@ -7096,36 +7096,16 @@
   ],
   "dependencies": [
     {
-      "ref": "0f9f43ac-ca7d-48b0-900d-9bd04ed21d88",
+      "ref": "4012c83c-5291-47c7-8047-60a16612bb65",
       "dependsOn": [
-        "pkg:nuget/Helpdesk.Api@1.0.0",
-        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
-        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0"
+        "661e99e1-5ed8-41b6-9235-852cb9424b5e",
+        "bc4c4c9d-e90b-4ccf-be44-d339a2799d6f",
+        "bcde46e3-ca40-400f-b5c9-fa9aee2c98c0",
+        "c46fe853-4c94-4ada-b8be-f2f2d2a62c6c"
       ]
     },
     {
-      "ref": "31fad4fa-f526-4501-84d6-8fd94a663d04",
-      "dependsOn": [
-        "0f9f43ac-ca7d-48b0-900d-9bd04ed21d88",
-        "aa65d0aa-bb18-4c2a-a665-faf0a570ed8f",
-        "b0a1c86a-f337-45aa-8260-c73179e438ce",
-        "de9fabcc-d3f1-4ff6-9552-98db6b7d2448"
-      ]
-    },
-    {
-      "ref": "aa65d0aa-bb18-4c2a-a665-faf0a570ed8f",
-      "dependsOn": [
-        "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-x64@10.0.16"
-      ]
-    },
-    {
-      "ref": "b0a1c86a-f337-45aa-8260-c73179e438ce",
-      "dependsOn": [
-        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64@10.0.16"
-      ]
-    },
-    {
-      "ref": "de9fabcc-d3f1-4ff6-9552-98db6b7d2448",
+      "ref": "661e99e1-5ed8-41b6-9235-852cb9424b5e",
       "dependsOn": [
         "pkg:deb/ubuntu/apt@2.8.4ubuntu0.1?arch=amd64&distro=ubuntu-24.04",
         "pkg:deb/ubuntu/bash@5.2.21-2ubuntu4?arch=amd64&distro=ubuntu-24.04",
@@ -7166,6 +7146,26 @@
         "pkg:deb/ubuntu/tzdata-legacy@2026f-0ubuntu0.24.04.1?arch=all&distro=ubuntu-24.04",
         "pkg:deb/ubuntu/unminimize@0.2.1?arch=amd64&distro=ubuntu-24.04",
         "pkg:deb/ubuntu/util-linux@2.39.3-9ubuntu6.6?arch=amd64&distro=ubuntu-24.04"
+      ]
+    },
+    {
+      "ref": "bc4c4c9d-e90b-4ccf-be44-d339a2799d6f",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64@10.0.16"
+      ]
+    },
+    {
+      "ref": "bcde46e3-ca40-400f-b5c9-fa9aee2c98c0",
+      "dependsOn": [
+        "pkg:nuget/Helpdesk.Api@1.0.0",
+        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerGen@6.9.0",
+        "pkg:nuget/Swashbuckle.AspNetCore.SwaggerUI@6.9.0"
+      ]
+    },
+    {
+      "ref": "c46fe853-4c94-4ada-b8be-f2f2d2a62c6c",
+      "dependsOn": [
+        "pkg:nuget/Microsoft.AspNetCore.App.Runtime.linux-x64@10.0.16"
       ]
     },
     {

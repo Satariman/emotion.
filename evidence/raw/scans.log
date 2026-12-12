@@ -23,15 +23,14 @@ c882f4176378: Waiting
 8a209fb93304: Waiting
 275daf23c963: Waiting
 e69fb0ba2e72: Waiting
-bd9ddc54bea9: Verifying Checksum
 bd9ddc54bea9: Download complete
 e6f31ffc071e: Verifying Checksum
 e6f31ffc071e: Download complete
 04134ac3cee4: Verifying Checksum
 04134ac3cee4: Download complete
+e6f31ffc071e: Pull complete
 a7f609957223: Verifying Checksum
 a7f609957223: Download complete
-e6f31ffc071e: Pull complete
 14a5f3aa9c10: Verifying Checksum
 14a5f3aa9c10: Download complete
 51faf4b23e93: Verifying Checksum
@@ -40,7 +39,6 @@ ce1953bf6b5f: Verifying Checksum
 ce1953bf6b5f: Download complete
 c882f4176378: Verifying Checksum
 c882f4176378: Download complete
-8a209fb93304: Verifying Checksum
 8a209fb93304: Download complete
 275daf23c963: Verifying Checksum
 275daf23c963: Download complete
@@ -48,7 +46,6 @@ e69fb0ba2e72: Verifying Checksum
 e69fb0ba2e72: Download complete
 752844d0badd: Verifying Checksum
 752844d0badd: Download complete
-4cba3f320f0e: Verifying Checksum
 4cba3f320f0e: Download complete
 a7f609957223: Pull complete
 bd9ddc54bea9: Pull complete
@@ -111,8 +108,8 @@ Status: Downloaded newer image for ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3
     ○ ░
     ░    gitleaks
 
-[90m1:53PM[0m [32mINF[0m [1mscanned ~210241 bytes (210.24 KB) in 40.7ms[0m
-[90m1:53PM[0m [32mINF[0m [1mno leaks found[0m
+[90m2:01PM[0m [32mINF[0m [1mscanned ~210244 bytes (210.24 KB) in 53.7ms[0m
+[90m2:01PM[0m [32mINF[0m [1mno leaks found[0m
 
     ○
     │╲
@@ -120,9 +117,9 @@ Status: Downloaded newer image for ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3
     ○ ░
     ░    gitleaks
 
-[90m1:53PM[0m [32mINF[0m [1m21 commits scanned.[0m
-[90m1:53PM[0m [32mINF[0m [1mscanned ~1269481 bytes (1.27 MB) in 495ms[0m
-[90m1:53PM[0m [33mWRN[0m [1mleaks found: 13[0m
+[90m2:01PM[0m [32mINF[0m [1m22 commits scanned.[0m
+[90m2:01PM[0m [32mINF[0m [1mscanned ~1383432 bytes (1.38 MB) in 725ms[0m
+[90m2:01PM[0m [33mWRN[0m [1mleaks found: 13[0m
 #0 building with "default" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
@@ -143,19 +140,19 @@ Status: Downloaded newer image for ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3
 #5 transferring context: 489B done
 #5 DONE 0.0s
 
-#6 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
+#6 [build 6/7] COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
 #6 CACHED
 
-#7 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
+#7 [build 2/7] WORKDIR /src
 #7 CACHED
 
-#8 [build 2/7] WORKDIR /src
+#8 [build 3/7] COPY global.json .
 #8 CACHED
 
-#9 [build 3/7] COPY global.json .
+#9 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
 #9 CACHED
 
-#10 [build 6/7] COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
+#10 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
 #10 CACHED
 
 #11 [build 7/7] RUN dotnet publish src/Helpdesk.Api --no-restore -c Release -o /out && mkdir /store
@@ -163,7 +160,7 @@ Status: Downloaded newer image for ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3
 
 #12 exporting to image
 #12 exporting layers done
-#12 writing image sha256:9442a2751ab96ad45e852b6f78695875486154e4df77b8e34ba71221d92fa827 done
+#12 writing image sha256:6389c9df7b059d74a0337a4af8de79a667545e334198bf20f164c272857b0a8b done
 #12 naming to docker.io/library/campusdesk:ek3-sdk done
 #12 DONE 0.0s
 Unable to find image 'aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969' locally
@@ -187,24 +184,24 @@ docker.io/aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad
 99f1ca71a2b5: Pull complete
 Digest: sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
 Status: Downloaded newer image for aquasec/trivy@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
-2026-12-12T13:54:01Z	INFO	[vulndb] Need to update DB
-2026-12-12T13:54:01Z	INFO	[vulndb] Downloading vulnerability DB...
-2026-12-12T13:54:01Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
-2026-12-12T13:54:06Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
-2026-12-12T13:54:06Z	INFO	[vuln] Vulnerability scanning is enabled
-2026-12-12T13:54:08Z	INFO	Detected OS	family="ubuntu" version="24.04"
-2026-12-12T13:54:08Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=97
-2026-12-12T13:54:08Z	INFO	Number of language-specific files	num=3
-2026-12-12T13:54:08Z	INFO	[dotnet-core] Detecting vulnerabilities...
+2026-12-12T14:01:10Z	INFO	[vulndb] Need to update DB
+2026-12-12T14:01:10Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-12T14:01:10Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-12T14:01:15Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-12T14:01:15Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-12T14:01:18Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-12T14:01:18Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="24.04" pkg_num=97
+2026-12-12T14:01:18Z	INFO	Number of language-specific files	num=3
+2026-12-12T14:01:18Z	INFO	[dotnet-core] Detecting vulnerabilities...
 
 📣 [34mNotices:[0m
   - Version 0.77.0 of Trivy is now available, current version is 0.74.0
 
 To suppress version checks, run Trivy scans with the --skip-version-check flag
 
-2026-12-12T13:54:16Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
-2026-12-12T13:54:16Z	INFO	Detected OS	family="ubuntu" version="24.04"
-2026-12-12T13:54:16Z	INFO	Number of language-specific files	num=3
+2026-12-12T14:01:25Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2026-12-12T14:01:25Z	INFO	Detected OS	family="ubuntu" version="24.04"
+2026-12-12T14:01:25Z	INFO	Number of language-specific files	num=3
 
 📣 [34mNotices:[0m
   - Version 0.77.0 of Trivy is now available, current version is 0.74.0

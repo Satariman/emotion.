@@ -9,7 +9,7 @@
 
 #3 [internal] load .dockerignore
 #3 transferring context: 180B done
-#3 DONE 0.0s
+#3 DONE 0.2s
 
 #4 [build 1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
 #4 DONE 0.0s
@@ -18,19 +18,19 @@
 #5 transferring context: 489B done
 #5 DONE 0.0s
 
-#6 [build 3/7] COPY global.json .
+#6 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
 #6 CACHED
 
-#7 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
+#7 [build 2/7] WORKDIR /src
 #7 CACHED
 
-#8 [build 2/7] WORKDIR /src
+#8 [build 5/7] RUN dotnet restore src/Helpdesk.Api --locked-mode
 #8 CACHED
 
-#9 [build 4/7] COPY src/Helpdesk.Api/*.csproj src/Helpdesk.Api/packages.lock.json src/Helpdesk.Api/
+#9 [build 6/7] COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
 #9 CACHED
 
-#10 [build 6/7] COPY src/Helpdesk.Api/*.cs src/Helpdesk.Api/appsettings.json src/Helpdesk.Api/
+#10 [build 3/7] COPY global.json .
 #10 CACHED
 
 #11 [build 7/7] RUN dotnet publish src/Helpdesk.Api --no-restore -c Release -o /out && mkdir /store
@@ -38,8 +38,8 @@
 
 #12 exporting to image
 #12 exporting layers
-#12 exporting layers 1.0s done
-#12 writing image sha256:9442a2751ab96ad45e852b6f78695875486154e4df77b8e34ba71221d92fa827 done
+#12 exporting layers 1.1s done
+#12 writing image sha256:6389c9df7b059d74a0337a4af8de79a667545e334198bf20f164c272857b0a8b done
 #12 naming to docker.io/library/campusdesk:ek3-sdk done
-#12 DONE 1.0s
+#12 DONE 1.1s
 TTL: valid one tick before 30 minutes, rejected at the boundary.
